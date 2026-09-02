@@ -29,15 +29,15 @@ export const IMAGES: Record<string, string> = {
   // Covered slips / storage — the aerial best shows the slip rows.
   "storage-slips": `${WP}/f5e92ce993c46cf91a5ff142f28efab7.jpeg`,
   // Lakeside reserved patio (current Singenuity photo).
-  "picnic-patio": "/images/singenuity/3653.jpg",
+  "picnic-patio": "/images/products/3653.jpg",
   // Paddle craft (current Singenuity paddle board).
-  "kayak-paddle": "/images/singenuity/3648.jpg",
+  "kayak-paddle": "/images/products/3648.jpg",
   // Jet-ski on the water (lifestyle — WP action shot reads better than the catalog still).
   "jet-ski": `${WP}/image3-scaled-e1687138490952.jpeg`,
   // Center-console fishing boat (current Singenuity photo).
-  "fishing-boat": "/images/singenuity/3641.jpg",
+  "fishing-boat": "/images/products/3641.jpg",
   // Pontoon (current Singenuity 10-person photo).
-  "pontoon-on-water": "/images/singenuity/3633.jpg",
+  "pontoon-on-water": "/images/products/3633.jpg",
   // Policies & rules backdrop.
   "policies-bg": `${WP}/Policies-and-rules-bg.jpg`,
 };
@@ -45,11 +45,11 @@ export const IMAGES: Record<string, string> = {
 /**
  * Per-product photography, keyed by marina.ts slug. These are the CURRENT photos
  * of each actual rental/patio, pulled fresh from Singenuity (the marina's live
- * booking platform) by entity ID and stored locally under /images/singenuity/.
+ * booking platform) by entity ID and stored locally under /images/products/.
  * Every unit has its own up-to-date photo — no reuse, no stale WP-era images.
  * To refresh: re-download res.cloudinary.com/singenuity/.../entities/images/{id}/original.
  */
-const SG = "/images/singenuity";
+const SG = "/images/products";
 export const PRODUCT_IMAGES: Record<string, string> = {
   "pontoon-5-person": `${SG}/3624.jpg`,
   "pontoon-10-person": `${SG}/3633.jpg`,

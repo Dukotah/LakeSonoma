@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SITE, HOURS, REVIEWS, SOCIAL } from "@/data/site";
-import { singenuityImage } from "@/lib/singenuity";
-import { productImage } from "@/data/imagery";
+import { productImage, IMAGES } from "@/data/imagery";
 import { fromPrice, type Product } from "@/data/marina";
 
 /** Approximate marina coordinates (Geyserville, CA) for LocalBusiness geo. */
@@ -157,9 +156,10 @@ export function productJsonLd(p: Product) {
     name: p.name,
     description: p.blurb,
     brand: { "@type": "Brand", name: SITE.name },
-    image: productImage(p.slug)
-      ? `${SITE.url}${productImage(p.slug)}`
-      : singenuityImage(p.singenuityId),
+    // Prefer the product's own local photo; fall back to a site-hosted marina
+    // image. Never emit a third-party (Cloudinary/Singenuity) URL in structured
+    // data — the site serves all of its own imagery post-switchover.
+    image: `${SITE.url}${productImage(p.slug) ?? IMAGES.hero}`,
     ...(offers && { offers }),
   };
 }
