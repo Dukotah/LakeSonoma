@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/data/site";
 import { LegalContent, type LegalSection } from "@/components/LegalContent";
+import { BOOKING_APP_ENABLED } from "@/data/booking";
 
 export const metadata: Metadata = pageMeta({
   title: "Terms of Service — Lake Sonoma Marina",
@@ -20,7 +21,9 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Bookings and payments",
     paragraphs: [
-      "Reservations and payments for rentals and patios are processed by our third-party booking provider, Singenuity. By booking, you agree to Singenuity's terms in addition to ours. Cancellation, refund, and check-in policies for rentals are described on the relevant pages of this site and at check-in.",
+      BOOKING_APP_ENABLED
+        ? "Reservations for rentals and patios are made through our online booking system. Payment may be collected at the time of booking or on arrival at the marina, as indicated during checkout. Cancellation, refund, and check-in policies for rentals are described on the relevant pages of this site and at check-in."
+        : "Reservations and payments for rentals and patios are processed by our third-party booking provider, Singenuity. By booking, you agree to Singenuity's terms in addition to ours. Cancellation, refund, and check-in policies for rentals are described on the relevant pages of this site and at check-in.",
       "Berthing, storage, ramp, and day-use agreements are governed by the specific agreement you sign and by the marina's Policies & Rules.",
     ],
   },
@@ -45,7 +48,9 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Third-party links",
     paragraphs: [
-      "Our site may link to third-party websites (such as our booking provider and social media). We are not responsible for the content or practices of those sites, and linking does not imply endorsement.",
+      BOOKING_APP_ENABLED
+        ? "Our site may link to third-party websites (such as social media and mapping services). We are not responsible for the content or practices of those sites, and linking does not imply endorsement."
+        : "Our site may link to third-party websites (such as our booking provider and social media). We are not responsible for the content or practices of those sites, and linking does not imply endorsement.",
     ],
   },
   {

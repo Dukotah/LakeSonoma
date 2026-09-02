@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Container";
+import { BOOKING_APP_ENABLED } from "@/data/booking";
 
 export const metadata: Metadata = pageMeta({
   title: "About Lake Sonoma Marina",
@@ -170,8 +171,9 @@ export default function AboutPage() {
                 Your perfect lake day starts here.
               </h2>
               <p className="mt-5 text-sand-200 max-w-xl mx-auto text-lg leading-relaxed">
-                Browse pontoons, sport boats, kayaks, and more — then book directly through our
-                Singenuity reservation system.
+                {BOOKING_APP_ENABLED
+                  ? "Browse pontoons, sport boats, kayaks, and more — then book directly through our online reservation system."
+                  : "Browse pontoons, sport boats, kayaks, and more — then book directly through our Singenuity reservation system."}
               </p>
               <div className="mt-8 flex flex-wrap gap-4 justify-center">
                 <Link href="/rentals" className="btn-ghost-light">

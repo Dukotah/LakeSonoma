@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE, SOCIAL, HOURS, NAV } from "@/data/site";
 import { DAY_USE_FEES } from "@/data/marina";
+import { BOOKING_APP_ENABLED } from "@/data/booking";
 import { Logo } from "@/components/Logo";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
@@ -144,7 +145,7 @@ export function Footer() {
             <Link href="/terms" className="transition-colors hover:text-white">
               Terms of Service
             </Link>
-            <span>Bookings via Singenuity</span>
+            {!BOOKING_APP_ENABLED && <span>Bookings via Singenuity</span>}
           </div>
         </div>
       </div>

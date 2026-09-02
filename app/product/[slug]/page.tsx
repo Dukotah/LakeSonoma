@@ -14,7 +14,7 @@ import {
 } from "@/data/marina";
 import { singenuityImage } from "@/lib/singenuity";
 import { productImage } from "@/data/imagery";
-import { productBookingUrl } from "@/data/booking";
+import { productBookingUrl, BOOKING_APP_ENABLED } from "@/data/booking";
 import { BookButton } from "@/components/BookButton";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
@@ -202,7 +202,9 @@ export default async function ProductPage({
                 </a>
               </div>
               <p className="mt-2 text-xs text-pine-400">
-                Booking opens securely on Singenuity in a new tab.
+                {BOOKING_APP_ENABLED
+                  ? "Booking opens securely in a new tab."
+                  : "Booking opens securely on Singenuity in a new tab."}
               </p>
               <p className="mt-3 flex items-center gap-2 rounded-xl bg-sand-100 px-3 py-2 text-xs font-medium text-pine-700">
                 <span aria-hidden="true">☀️</span>

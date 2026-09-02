@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/data/site";
 import { LegalContent, type LegalSection } from "@/components/LegalContent";
+import { BOOKING_APP_ENABLED } from "@/data/booking";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy Policy — Lake Sonoma Marina",
@@ -24,7 +25,9 @@ const SECTIONS: LegalSection[] = [
     heading: "What information we collect",
     paragraphs: [
       "We collect personal information that you voluntarily provide to us when you fill out a form on our site (contact, Read On Sonoma reward redemption, or a berthing/storage agreement), make a reservation, or otherwise contact us. This may include your name, email address, phone number, mailing address, and the contents of your message.",
-      "Booking and payment for boat and patio rentals is handled by our third-party booking provider, Singenuity. Any payment information you enter is processed by Singenuity under its own privacy policy; this website does not collect or store card data.",
+      BOOKING_APP_ENABLED
+        ? "Booking and payment for boat and patio rentals is handled through our online booking system. Any payment information you enter is processed by a secure third-party payment processor under its own privacy policy; this website does not collect or store card data."
+        : "Booking and payment for boat and patio rentals is handled by our third-party booking provider, Singenuity. Any payment information you enter is processed by Singenuity under its own privacy policy; this website does not collect or store card data.",
       "When you visit the site we may automatically collect certain technical information such as your IP address, browser type, and pages viewed, for security and analytics.",
     ],
   },
@@ -37,7 +40,9 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "How we share your information",
     paragraphs: [
-      "We share information only as needed to operate the marina: with service providers who help us run the business (such as our booking provider Singenuity and our email/form provider), and when required by law or to protect our rights. We do not sell your personal information.",
+      BOOKING_APP_ENABLED
+        ? "We share information only as needed to operate the marina: with service providers who help us run the business (such as our online booking and payment processor and our email/form provider), and when required by law or to protect our rights. We do not sell your personal information."
+        : "We share information only as needed to operate the marina: with service providers who help us run the business (such as our booking provider Singenuity and our email/form provider), and when required by law or to protect our rights. We do not sell your personal information.",
     ],
   },
   {

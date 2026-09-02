@@ -9,6 +9,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { WaveDivider } from "@/components/WaveDivider";
 import { SITE } from "@/data/site";
 import { localBusinessJsonLd, JsonLd } from "@/lib/seo";
+import { BOOKING_APP_ENABLED } from "@/data/booking";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,10 +43,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <head>
-        {/* Speed up the booking hand-off + image CDN */}
-        <link rel="preconnect" href="https://book.singenuity.com" />
-        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        {/* Speed up the booking hand-off + image CDN. Only preconnect to the
+            Singenuity host + its Cloudinary CDN while the site still hands off to
+            Singenuity; after the switchover the booking app and all imagery are
+            first-party, so these hints would only leak the old provider. */}
+        {!BOOKING_APP_ENABLED && (
+          <>
+            <link rel="preconnect" href="https://book.singenuity.com" />
+            <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
+            <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+          </>
+        )}
         {/* Without JS, scroll-reveal elements must not stay hidden. */}
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
