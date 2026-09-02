@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRIMARY_NAV, NAV, SITE } from "@/data/site";
 import { Logo } from "@/components/Logo";
+import { BookNowLink } from "@/components/BookNowLink";
+import { bookingRootUrl } from "@/data/booking";
 
 /**
  * Editorial site header. Renders transparent over the hero, then transitions to a
@@ -86,9 +88,9 @@ export function Header() {
           >
             {SITE.phone}
           </a>
-          <Link href="/rentals" className="btn-primary px-6 py-2.5 text-sm">
+          <BookNowLink className="btn-primary px-6 py-2.5 text-sm">
             Book a Boat
-          </Link>
+          </BookNowLink>
         </div>
 
         {/* Mobile toggle */}
@@ -131,9 +133,19 @@ export function Header() {
               <a href={SITE.phoneHref} className="font-semibold text-lake-700">
                 Call {SITE.phone}
               </a>
-              <Link href="/rentals" className="btn-primary" onClick={() => setOpen(false)}>
-                Book a Boat
-              </Link>
+              {bookingRootUrl() ? (
+                <a
+                  href={bookingRootUrl()}
+                  className="btn-primary"
+                  onClick={() => setOpen(false)}
+                >
+                  Book a Boat
+                </a>
+              ) : (
+                <Link href="/rentals" className="btn-primary" onClick={() => setOpen(false)}>
+                  Book a Boat
+                </Link>
+              )}
             </li>
           </ul>
         </nav>

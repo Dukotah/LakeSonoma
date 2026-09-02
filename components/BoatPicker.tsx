@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { PRODUCTS, CATEGORY_LABELS, fromPrice, type Category } from "@/data/marina";
-import { bookingUrl } from "@/lib/singenuity";
+import { productBookingUrl } from "@/data/booking";
 import { SITE } from "@/data/site";
 
 const ORDER: Category[] = ["pontoon", "watersport", "sport", "fishing", "jetski", "paddle", "patio"];
@@ -12,7 +12,8 @@ const ORDER: Category[] = ["pontoon", "watersport", "sport", "fishing", "jetski"
  * Sticky, always-visible booking entry. Clicking it opens a picker of every
  * item — each row deep-links to that item's Singenuity date page (NEW TAB). This
  * replaces the old dead/generic "Book Now" entry point. Booking deep-link logic
- * (bookingUrl(id)) is intentionally preserved exactly.
+ * lives in data/booking.ts (productBookingUrl): Singenuity by default, our own
+ * booking app when NEXT_PUBLIC_BOOKING_URL is set.
  */
 export function BoatPicker() {
   const [open, setOpen] = useState(false);
@@ -135,7 +136,7 @@ export function BoatPicker() {
                             </a>
                           ) : (
                             <a
-                              href={bookingUrl(p.singenuityId)}
+                              href={productBookingUrl({ slug: p.slug, singenuityId: p.singenuityId })}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="shrink-0 rounded-full bg-lake-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-lake-800"

@@ -12,8 +12,9 @@ import {
   OPERATOR_RULES,
   CANCELLATION_POLICY,
 } from "@/data/marina";
-import { singenuityImage, bookingUrl } from "@/lib/singenuity";
+import { singenuityImage } from "@/lib/singenuity";
 import { productImage } from "@/data/imagery";
+import { productBookingUrl } from "@/data/booking";
 import { BookButton } from "@/components/BookButton";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
@@ -187,6 +188,7 @@ export default async function ProductPage({
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <BookButton
                   singenuityId={product.singenuityId}
+                  slug={product.slug}
                   bookByPhone={product.bookByPhone}
                   productName={product.name}
                   className="btn-primary flex-1 text-center"
@@ -389,7 +391,7 @@ export default async function ProductPage({
                               </a>
                             ) : (
                               <a
-                                href={bookingUrl(p.singenuityId)}
+                                href={productBookingUrl({ slug: p.slug, singenuityId: p.singenuityId })}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-primary inline-block px-4 py-1.5 text-xs"
@@ -472,6 +474,7 @@ export default async function ProductPage({
               <p className="text-sm font-medium text-sand-200">Ready to go?</p>
               <BookButton
                 singenuityId={product.singenuityId}
+                slug={product.slug}
                 bookByPhone={product.bookByPhone}
                 productName={product.name}
                 className="btn-ghost-light mt-4 w-full text-center"

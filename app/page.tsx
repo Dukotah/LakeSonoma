@@ -8,6 +8,7 @@ import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
+import { BookNowLink } from "@/components/BookNowLink";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -40,9 +41,9 @@ export default function HomePage() {
         height="full"
         priority
       >
-        <Link href="/rentals" className="btn-primary">
+        <BookNowLink className="btn-primary">
           Book Now
-        </Link>
+        </BookNowLink>
         <Link href="/patios" className="btn-ghost-light">
           Patios &amp; Day-Use
         </Link>
@@ -242,9 +243,9 @@ export default function HomePage() {
                 Pick your boat or patio and reserve the exact date — it only takes a minute.
               </p>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link href="/rentals" className="btn-primary">
+                <BookNowLink className="btn-primary">
                   Book Now
-                </Link>
+                </BookNowLink>
                 <Link href="/patios" className="btn-ghost-light">
                   Patios &amp; Day-Use
                 </Link>

@@ -76,6 +76,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <BookButton
             singenuityId={product.singenuityId}
+            slug={product.slug}
             bookByPhone={product.bookByPhone}
             label="Book"
             productName={product.name}

@@ -101,6 +101,7 @@ export default function PricingPage() {
                               <td className="px-5 py-3.5 text-right">
                                 <BookButton
                                   singenuityId={p.singenuityId}
+                                  slug={p.slug}
                                   bookByPhone={p.bookByPhone}
                                   label="Book"
                                   productName={p.name}
