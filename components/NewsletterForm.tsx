@@ -30,6 +30,10 @@ export function NewsletterForm() {
     }
   }
 
+  // No Web3Forms key configured: render nothing rather than a customer-visible
+  // placeholder. The footer's surrounding copy stands on its own.
+  if (!WEB3FORMS_ENABLED) return null;
+
   if (state === "success") {
     return (
       <p role="status" className="text-sm text-sand-200">
@@ -47,6 +51,10 @@ export function NewsletterForm() {
         autoComplete="off"
         className="hidden"
         aria-hidden="true"
+        // Browser extensions (password managers, caret-color tooling) mutate
+        // input style attributes before React hydrates, producing a benign
+        // style={{}} vs style={{caret-color:…}} mismatch. Suppress it here.
+        suppressHydrationWarning
       />
       <div className="flex gap-2">
         <label htmlFor="newsletter-email" className="sr-only">
@@ -59,10 +67,11 @@ export function NewsletterForm() {
           required
           placeholder="you@email.com"
           className="min-w-0 flex-1 rounded-full border border-pine-700 bg-pine-900 px-4 py-2.5 text-sm text-white placeholder-pine-500 focus:border-lake-400 focus:outline-none focus:ring-2 focus:ring-lake-500/40"
+          suppressHydrationWarning
         />
         <button
           type="submit"
-          disabled={state === "submitting" || !WEB3FORMS_ENABLED}
+          disabled={state === "submitting"}
           className="shrink-0 rounded-full bg-lake-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-lake-500 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state === "submitting" ? "…" : "Sign up"}
@@ -72,9 +81,6 @@ export function NewsletterForm() {
         <p role="alert" className="text-xs text-red-300">
           Couldn&apos;t sign you up — please try again.
         </p>
-      )}
-      {!WEB3FORMS_ENABLED && (
-        <p className="text-xs text-pine-400">Newsletter activates once the form key is set.</p>
       )}
     </form>
   );

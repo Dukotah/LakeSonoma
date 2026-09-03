@@ -79,7 +79,7 @@ export default function PricingPage() {
                           const from = fromPrice(p);
                           const unit = p.pricing[0]?.label?.toLowerCase() ?? "";
                           return (
-                            <tr key={p.singenuityId} className="bg-white">
+                            <tr key={p.slug} className="bg-white">
                               <td className="px-5 py-3.5 font-medium text-pine-900">
                                 <Link href={`/product/${p.slug}`} className="hover:text-lake-700">
                                   {p.name}

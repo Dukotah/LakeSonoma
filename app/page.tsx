@@ -137,7 +137,7 @@ export default function HomePage() {
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p, i) => (
-            <Reveal key={p.singenuityId} delay={i * 80}>
+            <Reveal key={p.slug} delay={i * 80}>
               <ProductCard product={p} />
             </Reveal>
           ))}

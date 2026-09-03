@@ -189,7 +189,7 @@ export default async function RentalsPage({
         {items.length > 0 ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((p, i) => (
-              <Reveal key={p.singenuityId} delay={i * 60}>
+              <Reveal key={p.slug} delay={i * 60}>
                 <ProductCard product={p} />
               </Reveal>
             ))}
