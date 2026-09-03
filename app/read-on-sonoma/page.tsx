@@ -10,7 +10,7 @@ import { Container } from "@/components/Container";
 import { ReadOnSonomaForm } from "@/components/ReadOnSonomaForm";
 
 export const metadata: Metadata = pageMeta({
-  title: "Read On Sonoma — Kids' Reading Rewards | Lake Sonoma Marina",
+  title: "Read On Sonoma — Kids' Reading Rewards",
   description:
     "Congratulations, young reader! Lake Sonoma Marina rewards Read On Sonoma participants with free paddle rentals and premium pontoon outings. Redeem your reward here.",
   path: "/read-on-sonoma",

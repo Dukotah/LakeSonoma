@@ -15,7 +15,7 @@ import { Container } from "@/components/Container";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Boat Rentals — Lake Sonoma Marina",
+  title: "Boat Rentals",
   description:
     "Browse Lake Sonoma Marina boat rentals — pontoons, watersport boats, fishing boats, jet skis, kayaks, paddle boards and canoes. Filter by activity or group size and book online.",
   path: "/rentals",

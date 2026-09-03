@@ -14,7 +14,7 @@ import { Reveal } from "@/components/Reveal";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Patio & Day-Use Reservations — Lake Sonoma Marina",
+  title: "Patio & Day-Use Reservations",
   description:
     "Reserve a lakeside patio at Lake Sonoma Marina for BBQs, picnics, and group gatherings. Day-use areas open daily. View fees and book your spot online.",
   path: "/patios",

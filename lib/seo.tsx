@@ -19,12 +19,20 @@ export function pageMeta(opts: {
     height: 630,
     alt: SITE.name,
   };
+  // The browser tab title comes from `opts.title` run through the root layout's
+  // title template ("%s · Lake Sonoma Marina"), so page titles must NOT carry
+  // their own operator suffix or the brand would render twice. Social cards,
+  // however, are standalone (no template), so brand the OG/Twitter title here
+  // unless the page already spells the brand out itself.
+  const social = opts.title.includes(SITE.name)
+    ? opts.title
+    : `${opts.title} · ${SITE.name}`;
   return {
     title: opts.title,
     description: opts.description,
     alternates: { canonical: url },
     openGraph: {
-      title: opts.title,
+      title: social,
       description: opts.description,
       url,
       siteName: SITE.name,
@@ -33,7 +41,7 @@ export function pageMeta(opts: {
     },
     twitter: {
       card: "summary_large_image",
-      title: opts.title,
+      title: social,
       description: opts.description,
       images: [ogImage.url],
     },

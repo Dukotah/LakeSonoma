@@ -14,7 +14,7 @@ import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Container";
 
 export const metadata: Metadata = pageMeta({
-  title: "Policies & Rules — Lake Sonoma Marina",
+  title: "Policies & Rules",
   description:
     "Lake Sonoma Marina rental policies — operator requirements, what's included, day-use fees, cancellation policy, and full slip-holder rules.",
   path: "/policies",

@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Container";
 
 export const metadata: Metadata = pageMeta({
-  title: "FAQs — Lake Sonoma Marina",
+  title: "FAQs",
   description:
     "Frequently asked questions about Lake Sonoma Marina — location, hours, boat types, fuel & docking, day-use fees, slip reservations, pets, and safety.",
   path: "/faqs",

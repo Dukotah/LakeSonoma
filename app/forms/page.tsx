@@ -7,7 +7,7 @@ import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMeta({
-  title: "Forms & Agreements — Lake Sonoma Marina",
+  title: "Forms & Agreements",
   description:
     "Download berthing, storage, ramp-pass, and day-use agreements for Lake Sonoma Marina. Annual Ramp Pass $450, Annual Day-Use Pass $250, trailer storage $85/mo.",
   path: "/forms",

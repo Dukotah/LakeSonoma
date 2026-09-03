@@ -39,7 +39,7 @@ export async function generateMetadata({
   if (!p) return {};
   const from = fromPrice(p);
   return pageMeta({
-    title: `${p.name} — Lake Sonoma Marina`,
+    title: p.name,
     description:
       `Rent the ${p.name} at Lake Sonoma Marina` +
       `${p.capacity ? ` (up to ${p.capacity} people)` : ""}` +

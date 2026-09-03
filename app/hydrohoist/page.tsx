@@ -7,7 +7,7 @@ import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMeta({
-  title: "HydroHoist Boat Lift — Lake Sonoma Marina",
+  title: "HydroHoist Boat Lift",
   description:
     "Lake Sonoma Marina is a proud supplier of HydroHoist Boat Lifts. Keep your boat out of the water and ready to launch. Call the billing office for pricing.",
   path: "/hydrohoist",

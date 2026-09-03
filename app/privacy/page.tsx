@@ -5,7 +5,7 @@ import { LegalContent, type LegalSection } from "@/components/LegalContent";
 import { BOOKING_APP_ENABLED } from "@/data/booking";
 
 export const metadata: Metadata = pageMeta({
-  title: "Privacy Policy — Lake Sonoma Marina",
+  title: "Privacy Policy",
   description:
     "How Lake Sonoma Marina collects, uses, and protects your personal information.",
   path: "/privacy",

@@ -9,7 +9,7 @@ import { Container } from "@/components/Container";
 import { BOOKING_APP_ENABLED } from "@/data/booking";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Lake Sonoma Marina",
+  title: "About",
   description:
     "Lake Sonoma Marina — boat rentals, a full marina store & deli, gas and rental dock, and friendly staff on beautiful Lake Sonoma in Sonoma County.",
   path: "/about",

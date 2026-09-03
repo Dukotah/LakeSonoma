@@ -9,7 +9,7 @@ import { Container } from "@/components/Container";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact & Directions — Lake Sonoma Marina",
+  title: "Contact & Directions",
   description:
     "Contact Lake Sonoma Marina — phone, email, address, hours, and directions to 4200 Skaggs Springs Road, Geyserville, CA.",
   path: "/contact",

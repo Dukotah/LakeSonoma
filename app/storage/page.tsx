@@ -8,7 +8,7 @@ import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMeta({
-  title: "Boat Storage & Berthing — Lake Sonoma Marina",
+  title: "Boat Storage & Berthing",
   description:
     "Slip berthing, dry storage, and HydroHoist boat lift at Lake Sonoma Marina. Seasonal and annual berthing agreements. Contact us about availability.",
   path: "/storage",

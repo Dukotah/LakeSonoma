@@ -15,7 +15,7 @@ import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMeta({
-  title: "Rental Prices & Rates — Lake Sonoma Marina",
+  title: "Rental Prices & Rates",
   description:
     "Boat rental, patio, day-use, and pass pricing at Lake Sonoma Marina. Pontoons from $350, jet skis from $150/hr, kayaks $50/hr, day-use fees, Annual Ramp Pass $450, Day-Use Pass $250.",
   path: "/pricing",
